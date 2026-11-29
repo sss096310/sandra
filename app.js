@@ -48,10 +48,23 @@ function writeName(){
  var pens=[].slice.call(q('.pen')),total=pens.reduce(function(s,p){return s+p.getTotalLength()},0),at=.75;
  t.to(spark,{attr:{opacity:1},duration:.2},at);
  pens.forEach(function(p){var d=Math.max(.07,2.5*p.getTotalLength()/total);draw(p,d,'sine.inOut',at);at+=d*.93});
- draw(q('.pen-f')[0],1.5,'power2.inOut',at+.12);
- t.to(spark,{attr:{opacity:0},duration:.45},at+1.4);
- /* маски снимаем, когда всё написано */
- t.add(function(){mw.removeAttribute('mask');mf.removeAttribute('mask')},at+1.66);
+ /* завиток растёт из буквы R: пауза, потом медленный росчерк с горящим следом */
+ var line=q('.pen-f')[0],tr=q('.trail')[0],len=line.getTotalLength(),tail=300,go=at+.4,dur=2.6,m={v:0};
+ line.style.strokeDasharray=len+' '+(len+200);line.style.strokeDashoffset=len+100;
+ tr.style.strokeDasharray=tail+' '+(len+tail+200);tr.style.strokeDashoffset=tail+100;
+ var root=line.getPointAtLength(0);
+ t.set(spark,{attr:{transform:'translate('+root.x+' '+root.y+')'}},at+.1);
+ t.fromTo(spark.children,{scale:.3,transformOrigin:'50% 50%'},{scale:1.9,duration:.3,ease:'power2.out',immediateRender:false},at+.1);
+ t.to(tr,{opacity:1,duration:.15},go);
+ t.to(m,{v:1,duration:dur,ease:'power2.inOut',onUpdate:function(){
+  var v=m.v;line.style.strokeDashoffset=v>0?len*(1-v):len+100;
+  tr.style.strokeDashoffset=v>0?tail-len*v:tail+100;
+  if(v>0&&v<1){var pt=line.getPointAtLength(len*v);spark.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}},go);
+ /* след догоняет конец линии и гаснет */
+ var o={v:0};
+ t.to(o,{v:1,duration:.7,ease:'power2.out',onUpdate:function(){if(o.v>0)tr.style.strokeDashoffset=tail-len-tail*o.v}},go+dur);
+ t.to(spark,{attr:{opacity:0},duration:.6},go+dur);
+ t.add(function(){mw.removeAttribute('mask');mf.removeAttribute('mask')},go+dur+.1);
  return t;
 }
 document.querySelectorAll('[data-split]').forEach(function(n){n.setAttribute('aria-label',n.textContent);n.innerHTML=n.textContent.split('').map(function(c){return '<span class="ch" aria-hidden="true"><i>'+c+'</i></span>'}).join('')});

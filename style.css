@@ -140,4 +140,4 @@ dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;marg
 .hero h1 .lock-m{display:none}.brand .bwm{display:block;height:64px;width:auto}
 @media(max-width:700px){.hero h1{padding:0 14px}.hero h1 .lock-d{display:none}.hero h1 .lock-m{display:block;width:100%}.brand .bwm{height:54px}}
 .hero h1 .lock{will-change:transform;transform:translateZ(0)}
-.wm-script,.brand .sig{color:#e9bf7e}
+.wm-script .trail{fill:none;stroke:#fff6da;stroke-width:6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 7px #ffd58a) drop-shadow(0 0 18px #ffb95e)}
