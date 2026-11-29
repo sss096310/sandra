@@ -12,15 +12,17 @@ var range=$('split'),stage=$('stage');function setX(v){v=+v;stage.style.setPrope
 range.addEventListener('input',function(){range.dataset.touched=1;setX(range.value)});
 /* свет свечи и пыль */
 (function(){
- var cv=$('flame'),x=cv.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,1.5),P=[],mx,my,lx,ly,vis=true,moved=false;
+ var cv=$('flame'),x=cv.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,1.5),P=[],mx,my,lx,ly,vis=true,last=-1e9,ease=.02;
  function size(){W=cv.width=cv.offsetWidth*D;H=cv.height=cv.offsetHeight*D;mx=lx=W*.5;my=ly=H*.45;P=[];var n=fine?150:60;
   for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:(.5+Math.random()*1.8)*D,s:.12+Math.random()*.5,p:Math.random()*6.3})}
  size();addEventListener('resize',size);
- $('hero').addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*D;my=(e.clientY-r.top)*D;moved=true});
+ $('hero').addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*D;my=(e.clientY-r.top)*D;last=performance.now()});
  new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe($('hero'));
  function loop(t){if(!reduce)requestAnimationFrame(loop);if(!vis)return;t/=1000;
-  if(!moved){mx=W*(.5+.28*Math.sin(t*.35));my=H*(.45+.18*Math.cos(t*.5))}
-  lx+=(mx-lx)*.06;ly+=(my-ly)*.06;x.clearRect(0,0,W,H);
+  /* 5 секунд без движения (или без мышки): огонёк гуляет сам, как живой */
+  var idle=performance.now()-last>5000;
+  if(idle){mx=W*(.5+.27*Math.sin(t*.43)+.12*Math.sin(t*1.07+2)+.03*Math.sin(t*2.9));my=H*(.47+.19*Math.sin(t*.61+1)+.09*Math.sin(t*1.39)+.025*Math.sin(t*3.4))}
+  ease+=((idle?.025:.06)-ease)*.03;lx+=(mx-lx)*ease;ly+=(my-ly)*ease;x.clearRect(0,0,W,H);
   var R=Math.min(W,H)*(.42+.015*Math.sin(t*9)+.01*Math.sin(t*23));
   var gr=x.createRadialGradient(lx,ly,0,lx,ly,R);gr.addColorStop(0,'rgba(255,196,110,.34)');gr.addColorStop(.35,'rgba(190,90,40,.14)');gr.addColorStop(1,'rgba(0,0,0,0)');
   x.fillStyle=gr;x.fillRect(0,0,W,H);
