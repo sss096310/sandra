@@ -46,7 +46,11 @@ function writeName(){
  var at=1.6;
  /* завиток растёт из буквы R: пауза, потом медленный росчерк с горящим следом */
  var line=q('.pen-f')[0],tr=q('.trail')[0],len=line.getTotalLength(),tail=300,go=at+.4,dur=2.6,m={v:0};
- line.style.strokeDasharray=len+' '+(len+200);line.style.strokeDashoffset=len+100;
+ /* линия из двух частей, чтобы на пересечении петли ничего не появлялось раньше пера */
+ var pa=q('.pen-a')[0],pb=q('.pen-b')[0],la=pa.getTotalLength(),lb=pb.getTotalLength();
+ function dash(p,n,done){p.style.strokeDasharray=n+' '+(n+200);p.style.strokeDashoffset=done>0?n-Math.min(n,done):n+100}
+ function reveal(v){var x=v*(la+lb);dash(pa,la,x);dash(pb,lb,x-la)}
+ reveal(0);
  tr.style.strokeDasharray=tail+' '+(len+tail+200);tr.style.strokeDashoffset=tail+100;
  var root=line.getPointAtLength(0);
  t.to(spark,{attr:{opacity:1},duration:.25},at+.1);
@@ -54,14 +58,14 @@ function writeName(){
  t.fromTo(spark.children,{scale:.3,transformOrigin:'50% 50%'},{scale:1.9,duration:.3,ease:'power2.out',immediateRender:false},at+.1);
  t.to(tr,{opacity:1,duration:.15},go);
  t.to(m,{v:1,duration:dur,ease:'power2.inOut',onUpdate:function(){
-  var v=m.v;line.style.strokeDashoffset=v>0?len*(1-v):len+100;
+  var v=m.v;reveal(v);
   tr.style.strokeDashoffset=v>0?tail-len*v:tail+100;
   if(v>0&&v<1){var pt=line.getPointAtLength(len*v);spark.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}},go);
  /* след догоняет конец линии и гаснет */
  var o={v:0};
  t.to(o,{v:1,duration:.7,ease:'power2.out',onUpdate:function(){if(o.v>0)tr.style.strokeDashoffset=tail-len-tail*o.v}},go+dur);
  t.to(spark,{attr:{opacity:0},duration:.6},go+dur);
- t.add(function(){mf.removeAttribute('mask')},go+dur+.1);
+ t.add(function(){[].forEach.call(mf.children,function(g){g.removeAttribute('mask')})},go+dur+.1);
  return t;
 }
 document.querySelectorAll('[data-split]').forEach(function(n){n.setAttribute('aria-label',n.textContent);n.innerHTML=n.textContent.split('').map(function(c){return '<span class="ch" aria-hidden="true"><i>'+c+'</i></span>'}).join('')});
