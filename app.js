@@ -1,4 +1,5 @@
 (function(){
+setTimeout(function(){var l=document.getElementById('loader');if(l)l.style.display='none'},6000);
 var G=window.gsap, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function $(i){return document.getElementById(i)}
 /* зерно */
