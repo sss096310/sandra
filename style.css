@@ -134,7 +134,7 @@ dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;marg
 .side.scene .wall{grid-template-columns:1fr 1fr;grid-template-rows:100%}.side.scene .wall img:first-child{grid-row:auto}
 
 
-.hero h1 .lock{display:block;position:relative;width:min(100%,calc(66vh * 2.05));margin:0 auto}
+.hero h1 .lock{display:block;position:relative;width:min(100%,calc(66vh * 1.955));margin:0 auto}
 .lock .wm{display:block;width:100%;height:auto;overflow:visible}.lock .wm-script{position:absolute;inset:0;height:100%}
 .wm-script .mw,.wm-script .mf{filter:drop-shadow(0 0 10px #fff2d64d)}
 .hero h1 .lock-m{display:none}.brand .bwm{display:block;height:64px;width:auto}
