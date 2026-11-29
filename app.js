@@ -39,7 +39,7 @@ G.registerPlugin(ScrollTrigger);
 var n={v:0};
 G.timeline().to(n,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:function(){$('lnum').textContent=Math.round(n.v)}})
  .to('#loader',{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut',onComplete:function(){$('loader').remove()}})
- .from('.hero .ch>i',{yPercent:110,duration:1.1,stagger:.04,ease:'expo.out'},'-=.45')
+ .fromTo('.hero .wm',{clipPath:'inset(-5% 100% -5% 0)'},{clipPath:'inset(-5% 0% -5% 0)',duration:1.5,stagger:.7,ease:'power2.inOut'},'-=.4')
  .from('.hfoot p',{y:24,opacity:0,duration:.7,stagger:.1},'-=.6');
 G.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
 G.to('#disc',{scale:1.7,opacity:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
