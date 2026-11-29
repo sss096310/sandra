@@ -46,7 +46,6 @@ G.to('.hero h1>span:last-child',{xPercent:9,ease:'none',scrollTrigger:{trigger:'
 G.to('.lead .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#lead',start:'top 80%',end:'bottom 45%',scrub:true}});
 G.from('#pline',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.path',start:'top 85%',end:'top 35%',scrub:true}});
 G.from('#rline',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.road',start:'top 70%',end:'bottom 60%',scrub:true}});
-G.to('#tick',{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.tick',start:'top bottom',end:'bottom top',scrub:.5}});
 var demo={v:50};G.timeline({scrollTrigger:{trigger:'#two',start:'top 45%',once:true}}).to(demo,{v:72,duration:.9,ease:'power2.inOut',onUpdate:u}).to(demo,{v:28,duration:1.3,ease:'power2.inOut',onUpdate:u}).to(demo,{v:50,duration:.9,ease:'power2.inOut',onUpdate:u});
 function u(){if(!range.dataset.touched){setX(demo.v);range.value=demo.v}}
 var mm=G.matchMedia();
