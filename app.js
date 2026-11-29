@@ -31,6 +31,29 @@ range.addEventListener('input',function(){range.dataset.touched=1;setX(range.val
  }
  requestAnimationFrame(loop);
 })();
+/* имя на титуле: SANDRA поднимается по буквам, Raduan пишется пером, следом рисуется черта */
+function writeName(){
+ var L=[].filter.call(document.querySelectorAll('.hero .lock'),function(n){return getComputedStyle(n).display!=='none'})[0];
+ var t=G.timeline(),q=function(s){return L.querySelectorAll(s)},spark=q('.spark')[0],mw=q('.mw')[0],mf=q('.mf')[0];
+ var mwa=mw.getAttribute('mask'),mfa=mf.getAttribute('mask'),capsG=q('.caps')[0],clip=capsG.getAttribute('clip-path');
+ t.fromTo(q('.lt'),{y:640,opacity:0},{y:0,opacity:1,duration:1.35,stagger:.085,ease:'expo.out'},0);
+ t.add(function(){capsG.removeAttribute('clip-path')},1.9);
+ function draw(p,dur,ease,at){
+  var n=p.getTotalLength(),o={v:0};
+  p.style.strokeDasharray=n+' '+(n+200);p.style.strokeDashoffset=n+100;
+  t.to(o,{v:1,duration:dur,ease:ease,onUpdate:function(){
+   var v=o.v;p.style.strokeDashoffset=v>0?n*(1-v):n+100;
+   if(v>0&&v<1){var pt=p.getPointAtLength(n*v);spark.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}},at);
+ }
+ var pens=[].slice.call(q('.pen')),total=pens.reduce(function(s,p){return s+p.getTotalLength()},0),at=.75;
+ t.to(spark,{attr:{opacity:1},duration:.2},at);
+ pens.forEach(function(p){var d=Math.max(.07,2.5*p.getTotalLength()/total);draw(p,d,'sine.inOut',at);at+=d*.93});
+ draw(q('.pen-f')[0],1.5,'power2.inOut',at+.12);
+ t.to(spark,{attr:{opacity:0},duration:.45},at+1.4);
+ /* маски снимаем, когда всё написано */
+ t.add(function(){mw.removeAttribute('mask');mf.removeAttribute('mask')},at+1.66);
+ return t;
+}
 document.querySelectorAll('[data-split]').forEach(function(n){n.setAttribute('aria-label',n.textContent);n.innerHTML=n.textContent.split('').map(function(c){return '<span class="ch" aria-hidden="true"><i>'+c+'</i></span>'}).join('')});
 var lead=$('lead');lead.innerHTML=lead.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
 var hw=$('hwrap');
@@ -39,12 +62,11 @@ G.registerPlugin(ScrollTrigger);
 var n={v:0};
 G.timeline().to(n,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:function(){$('lnum').textContent=Math.round(n.v)}})
  .to('#loader',{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut',onComplete:function(){$('loader').remove()}})
- .fromTo('.hero .wm',{clipPath:'inset(-5% 100% -5% 0)'},{clipPath:'inset(-5% 0% -5% 0)',duration:1.5,stagger:.7,ease:'power2.inOut'},'-=.4')
- .from('.hfoot p',{y:24,opacity:0,duration:.7,stagger:.1},'-=.6');
+ .add(writeName(),'-=.45')
+ .from('.hfoot p',{y:24,opacity:0,duration:.7,stagger:.1},'-=1.8');
 G.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
 G.to('#disc',{scale:1.7,opacity:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-G.to('.hero h1>span:first-child',{xPercent:-9,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-G.to('.hero h1>span:last-child',{xPercent:9,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+G.to('.hero h1',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 G.to('.lead .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#lead',start:'top 80%',end:'bottom 45%',scrub:true}});
 G.from('#pline',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.path',start:'top 85%',end:'top 35%',scrub:true}});
 G.from('#rline',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.road',start:'top 70%',end:'bottom 60%',scrub:true}});

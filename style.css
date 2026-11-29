@@ -25,8 +25,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ol{list-st
 .hero{height:100svh;min-height:600px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 #flame{position:absolute;inset:0;width:100%;height:100%}
 .disc{position:absolute;left:50%;top:50%;width:min(78vw,78vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 42%,#e2a851 0,#a8461f 34%,#541521 58%,rgba(84,21,33,0) 71%);opacity:.55;filter:blur(8px)}
-.hero h1{position:relative;padding:0 var(--pad);pointer-events:none;--wh:min(32vh,26vw)}
-.hero h1>span{display:block}.hero h1>span:last-child{margin-top:calc(var(--wh) * -.04)}
+.hero h1{position:relative;padding:0 var(--pad);pointer-events:none}
 .ch{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0;margin:-.06em 0}.ch>i{display:inline-block;font-style:normal}
 .hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:36px;display:flex;justify-content:space-between;gap:20px;font-size:14px}.hr{text-align:right;color:var(--dim)}
 section:not(.hero):not(.two):not(.visual):not(.end){padding:clamp(90px,13vh,170px) var(--pad);position:relative}
@@ -134,6 +133,11 @@ dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;marg
 
 .side.scene .wall{grid-template-columns:1fr 1fr;grid-template-rows:100%}.side.scene .wall img:first-child{grid-row:auto}
 
-.wm{display:block;height:var(--wh);width:auto;max-width:100%;fill:currentColor;stroke:currentColor;stroke-width:0;filter:drop-shadow(0 6px 28px #0009)}
-.hero h1>span:last-child .wm{margin-left:auto}.brand .bwm{display:block;height:34px;width:auto;fill:currentColor;stroke:currentColor;stroke-width:6}
-@media(max-width:700px){.hero h1{--wh:32vw;padding:0 12px}.brand .bwm{height:30px}}
+
+.hero h1 .lock{display:block;position:relative;width:min(100%,calc(66vh * 2.05));margin:0 auto}
+.lock .wm{display:block;width:100%;height:auto;overflow:visible}.lock .wm-script{position:absolute;inset:0;height:100%}
+.wm-script .mw,.wm-script .mf{filter:drop-shadow(0 0 10px #fff2d64d)}
+.wm-script .under{color:#0c0908;opacity:.6;stroke:#0c0908;stroke-width:15;stroke-linejoin:round;filter:blur(7px)}
+.hero h1 .lock-m{display:none}.brand .bwm{display:block;height:30px;width:auto}
+@media(max-width:700px){.hero h1{padding:0 14px}.hero h1 .lock-d{display:none}.hero h1 .lock-m{display:block;width:100%}.brand .bwm{height:27px}}
+.hero h1 .lock{will-change:transform;transform:translateZ(0)}
