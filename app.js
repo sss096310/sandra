@@ -31,28 +31,25 @@ range.addEventListener('input',function(){range.dataset.touched=1;setX(range.val
  }
  requestAnimationFrame(loop);
 })();
-/* имя на титуле: SANDRA поднимается по буквам, Raduan пишется пером, следом рисуется черта */
+/* имя на титуле: обе строки поднимаются по буквам, пером рисуется только завиток */
 function writeName(){
  var L=[].filter.call(document.querySelectorAll('.hero .lock'),function(n){return getComputedStyle(n).display!=='none'})[0];
  var t=G.timeline(),q=function(s){return L.querySelectorAll(s)},spark=q('.spark')[0],mw=q('.mw')[0],mf=q('.mf')[0];
- var mwa=mw.getAttribute('mask'),mfa=mf.getAttribute('mask'),capsG=q('.caps')[0],clip=capsG.getAttribute('clip-path');
- t.fromTo(q('.lt'),{y:640,opacity:0},{y:0,opacity:1,duration:1.35,stagger:.085,ease:'expo.out'},0);
+ var capsG=q('.caps')[0],clip=capsG.getAttribute('clip-path');
+ var word=q('.mw .lt'),wclip=mw.getAttribute('clip-path');
+ /* SANDRA и Raduan поднимаются одинаково, буква за буквой */
+ t.fromTo(q('.caps .lt'),{y:640,opacity:0},{y:0,opacity:1,duration:1.35,stagger:.085,ease:'expo.out'},0);
  t.add(function(){capsG.removeAttribute('clip-path')},1.9);
- function draw(p,dur,ease,at){
-  var n=p.getTotalLength(),o={v:0};
-  p.style.strokeDasharray=n+' '+(n+200);p.style.strokeDashoffset=n+100;
-  t.to(o,{v:1,duration:dur,ease:ease,onUpdate:function(){
-   var v=o.v;p.style.strokeDashoffset=v>0?n*(1-v):n+100;
-   if(v>0&&v<1){var pt=p.getPointAtLength(n*v);spark.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}},at);
- }
- var pens=[].slice.call(q('.pen')),total=pens.reduce(function(s,p){return s+p.getTotalLength()},0),at=.75;
- t.to(spark,{attr:{opacity:1},duration:.2},at);
- pens.forEach(function(p){var d=Math.max(.07,2.5*p.getTotalLength()/total);draw(p,d,'sine.inOut',at);at+=d*.93});
+ mw.removeAttribute('clip-path');var wb=mw.getBBox();mw.setAttribute('clip-path',wclip);
+ t.fromTo(word,{y:wb.height+60,opacity:0},{y:0,opacity:1,duration:1.35,stagger:.085,ease:'expo.out'},.5);
+ t.add(function(){mw.removeAttribute('clip-path')},2.35);
+ var at=1.6;
  /* завиток растёт из буквы R: пауза, потом медленный росчерк с горящим следом */
  var line=q('.pen-f')[0],tr=q('.trail')[0],len=line.getTotalLength(),tail=300,go=at+.4,dur=2.6,m={v:0};
  line.style.strokeDasharray=len+' '+(len+200);line.style.strokeDashoffset=len+100;
  tr.style.strokeDasharray=tail+' '+(len+tail+200);tr.style.strokeDashoffset=tail+100;
  var root=line.getPointAtLength(0);
+ t.to(spark,{attr:{opacity:1},duration:.25},at+.1);
  t.set(spark,{attr:{transform:'translate('+root.x+' '+root.y+')'}},at+.1);
  t.fromTo(spark.children,{scale:.3,transformOrigin:'50% 50%'},{scale:1.9,duration:.3,ease:'power2.out',immediateRender:false},at+.1);
  t.to(tr,{opacity:1,duration:.15},go);
@@ -64,7 +61,7 @@ function writeName(){
  var o={v:0};
  t.to(o,{v:1,duration:.7,ease:'power2.out',onUpdate:function(){if(o.v>0)tr.style.strokeDashoffset=tail-len-tail*o.v}},go+dur);
  t.to(spark,{attr:{opacity:0},duration:.6},go+dur);
- t.add(function(){mw.removeAttribute('mask');mf.removeAttribute('mask')},go+dur+.1);
+ t.add(function(){mf.removeAttribute('mask')},go+dur+.1);
  return t;
 }
 document.querySelectorAll('[data-split]').forEach(function(n){n.setAttribute('aria-label',n.textContent);n.innerHTML=n.textContent.split('').map(function(c){return '<span class="ch" aria-hidden="true"><i>'+c+'</i></span>'}).join('')});
