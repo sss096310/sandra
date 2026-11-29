@@ -18,8 +18,8 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ol{list-st
 .no-js .loader{display:none}
 @media(hover:none){}
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:80}
-.nav{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:#fff}
-.nav::before{content:'';position:absolute;inset:0 0 -18px 0;z-index:-1;background:linear-gradient(#0c0807e6 25%,#0c080700)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);color:#fff}
+.nav::before{content:'';position:absolute;inset:0 0 -30px 0;z-index:-1;background:linear-gradient(#0c0807f2 0%,#0c0807d9 62%,#0c080700)}
 .brand{font-family:var(--serif);font-size:18px}.nav nav{display:flex;gap:26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:760px){.nav nav{display:none}}
 .hero{height:100svh;min-height:600px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
@@ -137,7 +137,7 @@ dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;marg
 .hero h1 .lock{display:block;position:relative;width:min(100%,calc(66vh * 2.05));margin:0 auto}
 .lock .wm{display:block;width:100%;height:auto;overflow:visible}.lock .wm-script{position:absolute;inset:0;height:100%}
 .wm-script .mw,.wm-script .mf{filter:drop-shadow(0 0 10px #fff2d64d)}
-.wm-script .under{color:#0c0908;opacity:.6;stroke:#0c0908;stroke-width:15;stroke-linejoin:round;filter:blur(7px)}
-.hero h1 .lock-m{display:none}.brand .bwm{display:block;height:30px;width:auto}
-@media(max-width:700px){.hero h1{padding:0 14px}.hero h1 .lock-d{display:none}.hero h1 .lock-m{display:block;width:100%}.brand .bwm{height:27px}}
+.hero h1 .lock-m{display:none}.brand .bwm{display:block;height:64px;width:auto}
+@media(max-width:700px){.hero h1{padding:0 14px}.hero h1 .lock-d{display:none}.hero h1 .lock-m{display:block;width:100%}.brand .bwm{height:54px}}
 .hero h1 .lock{will-change:transform;transform:translateZ(0)}
+.wm-script,.brand .sig{color:#e9bf7e}
