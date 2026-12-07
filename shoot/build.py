@@ -2,9 +2,6 @@ bwm=open('/tmp/plan/bwm.svg').read().replace('class="bwm"','class="mark"')
 fonts=open('../style.css').read().split('\n')[:6]
 fonts='\n'.join(l.replace('url(assets/','url(../assets/') for l in fonts if l.startswith('@font-face'))
 
-def frame(n,svg,cap,hook,desc,t):
-    return f'''<article class="clip rv"><div class="ph">{svg}<span class="num">0{n}</span><span class="dur">{t}</span></div><h3>{cap}</h3><p class="hook">{hook}</p><p>{desc}</p></article>'''
-
 G='<defs><linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
 f1=f'''<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice">{G.format(i="g1",a="#1b1210",b="#3a1a14")}<rect width="90" height="160" fill="url(#g1)"/>
 <g fill="#ece4d6"><rect x="34" y="52" width="22" height="40" rx="5" fill="#2a1f1b" stroke="#c99a4b" stroke-width="1"/><circle cx="45" cy="64" r="6" fill="none" stroke="#c99a4b" stroke-width="1"/><rect x="40" y="76" width="10" height="2" fill="#c99a4b"/><rect x="40" y="81" width="10" height="2" fill="#c99a4b" opacity=".6"/></g>
@@ -34,12 +31,15 @@ f5=f'''<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><defs><rad
 <path d="M30 112c10 6 20 6 30 0" fill="none" stroke="#ece4d6" stroke-width="1.6" stroke-linecap="round"/><path d="M45 84v18" stroke="#ece4d6" stroke-width="1" opacity=".5"/>
 <g stroke="#c99a4b" stroke-width="1" stroke-linecap="round"><path d="M6 138h78" opacity=".4"/><path d="M6 138h30" stroke-width="2.2"/></g></svg>'''
 
+I=lambda f:f'<img src="../img/{f}.jpg" alt="" loading="lazy">'
+def frame(n,img,cap,hook,desc,t,room):
+    return f'''<article class="clip rv"><div class="ph">{I(img)}<span class="num">0{n}</span><span class="dur">{t}</span></div><p class="room">{room}</p><h3>{cap}</h3><p class="hook">{hook}</p><p>{desc}</p></article>'''
 clips=''.join([
- frame(1,f1,'Диктофон','Сырой мотив, склейка, готовая песня','Звучит мотив с диктофона. Склейка, и тот же мотив играет в готовой песне. Показывает, как рождается припев.','от 15 до 20 секунд'),
- frame(2,f2,'Кухня и сцена','Одна строчка, два мира','Пижама на кухне, поёт строчку. На следующей доле она в сценическом образе. Главный приём проекта в одном ролике.','от 10 до 15 секунд'),
- frame(3,f3,'Зеркало','Распускает кудри под припев','Смотрит на идеальную укладку. На припеве распускает свои кудри. Кадр про выход из роли хорошей девочки.','от 10 до 15 секунд'),
- frame(4,f4,'Вечерняя Москва','Только она и припев','Идёт по вечерней зимней Москве в наушниках. В кадре она, огни и припев без разговоров.','от 15 до 20 секунд'),
- frame(5,f5,'Крупный план','Один дубль, без монтажа','Поёт самую уязвимую строчку и держит взгляд. Монтажа нет, кадр держится на лице и голосе.','от 10 до 15 секунд'),
+ frame(1,'c_light_5','Диктофон','Сырой мотив, склейка, готовая песня','Лежит на кровати с телефоном. Звучит мотив с диктофона, склейка, и тот же мотив играет в готовой песне.','от 15 до 20 секунд','Зона кровати'),
+ frame(2,'c_light_0','Дом и сцена','Одна строчка, два мира','Пижама и плед на диване. На следующей доле она в сценическом образе, в том же кадре. Меняются свет и она сама.','от 10 до 15 секунд','Диван'),
+ frame(3,'c_light_3','Зеркало','Распускает кудри под припев','Сидит у туалетного столика, смотрит на идеальную укладку. На припеве распускает свои кудри.','от 10 до 15 секунд','Зеркало'),
+ frame(4,'c_light_4','Проход','Только она и припев','Идёт по проходу между дверями и зеркалами в наушниках. Тёплый свет, шаг и припев.','от 15 до 20 секунд','Проход с дверями'),
+ frame(5,'c_beauty_0','Крупный план','Один дубль, без монтажа','Поёт самую уязвимую строчку и держит взгляд. Монтажа нет, кадр держится на лице и голосе.','от 10 до 15 секунд','У окна'),
 ])
 
 def look(n,name,tag,bg,pal,rows,test,art):
@@ -52,14 +52,14 @@ coat='''<svg viewBox="0 0 200 240"><defs><linearGradient id="lc" x1="0" y1="0" x
 home='''<svg viewBox="0 0 200 240"><rect x="30" y="170" width="140" height="40" rx="10" fill="#7b5b3c"/><g stroke="#4a3426" stroke-width="2" opacity=".7"><path d="M60 170v40M90 170v40M120 170v40M150 170v40M30 190h140"/></g><rect x="92" y="60" width="16" height="10" fill="#c99a4b"/><path d="M82 112l10-42h16l10 42z" fill="#e8b36a"/><circle cx="100" cy="100" r="46" fill="#f3d9a8" opacity=".18"/><rect x="98" y="112" width="4" height="58" fill="#3a2a22"/><ellipse cx="100" cy="172" rx="20" ry="5" fill="#3a2a22"/><g fill="#c99a4b"><circle cx="150" cy="60" r="8"/><path d="M150 40v-6M150 86v6M130 60h-6M170 60h6M136 46l-4-4M164 46l4-4M136 74l-4 4M164 74l4 4" stroke="#c99a4b" stroke-width="2"/></g></svg>'''
 looks=''.join([
  look('01','Прощание','первый этаж','linear-gradient(160deg,#2a2220,#12100f)',['#f4eee4','#d8cdbd','#8d857c','#5a5149'],
-  [('В кадре','Белое с кружевом, свои кудри. Накрытый стол и высокий белый торт, который она спокойно ломает.'),('Свет','Тёплые лампы и свечи'),('Деталь не по правилам','Торт без свадебных фигурок, чтобы кадр читался как конец старой роли')],
-  'Первый этаж. Видно ли, что хорошая девочка закончилась.',cake),
+  [('В кадре','Белое с кружевом, свои кудри. Накрытый стол и высокий белый торт, который она спокойно ломает.'),('Где в локации','Зона стола: накрытый стол, высокий белый торт'),('Свет','Тёплые лампы и свечи'),('Деталь не по правилам','Торт без свадебных фигурок, чтобы кадр читался как конец старой роли')],
+  'Первый этаж. Видно ли, что хорошая девочка закончилась.',I('c_black_5')+I('c_white_1')+I('c_fun_1')),
  look('02','Сила','сценическая Сандра','linear-gradient(160deg,#2a0f16,#0a0606)',['#0c0807','#3b312d','#6a1d2b','#c99a4b'],
-  [('В кадре','Длинная чёрная кожа или мех, сапоги, дымный взгляд.'),('Место и свет','Ночь, прямая вспышка, ретро машина'),('Акцент','Один на образ: бордовый')],
-  'Сценическая Сандра. Работает ли сила в короткой вертикали.',coat),
+  [('В кадре','Длинная чёрная кожа или мех, сапоги, дымный взгляд.'),('Где в локации','Проход с деревянными дверями и зеркалом'),('Свет','Ночь, прямая вспышка'),('Акцент','Один на образ: бордовый')],
+  'Сценическая Сандра. Работает ли сила в короткой вертикали.',I('c_black_4')+I('c_black_2')+I('c_fur_4')),
  look('03','Дом с характером','домашняя Сандра','linear-gradient(160deg,#35261b,#120d0a)',['#e8dccb','#c99a4b','#7b5b3c','#4a3426'],
-  [('В кадре','Пижама или рубашка, плед, тёплая лампа.'),('Деталь не по правилам','Одна нелепая роскошная вещь в обычной комнате'),('Тон','Уют и самоирония')],
-  'Домашняя Сандра и самоирония. Остаётся ли образ живым без сцены.',home),
+  [('В кадре','Пижама или рубашка, плед, тёплая лампа.'),('Где в локации','Кровать и диван'),('Деталь не по правилам','Одна нелепая роскошная вещь в обычной комнате'),('Тон','Уют и самоирония')],
+  'Домашняя Сандра и самоирония. Остаётся ли образ живым без сцены.',I('c_light_1')+I('c_fun_5')+I('c_white_0')),
 ])
 
 html=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сандра Радуан. Съёмка сниппетов</title>
@@ -107,9 +107,16 @@ dl>div{{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:11px 0;bor
 .end{{text-align:center;background:radial-gradient(circle at 50% 120%,#541521,#0c0807 60%)}}.end h2{{margin:0 auto}}.end a.btn{{display:inline-block;margin-top:34px;border:1px solid var(--gold);padding:15px 34px;border-radius:40px;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:13px}}
 .fine{{font-size:12px;color:var(--dim);max-width:70ch;margin:30px auto 0}}
 footer{{padding:30px var(--pad);border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}}
+.clip .ph img{{width:100%;height:100%;object-fit:cover;display:block}}.room{{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:16px 0 0}}.clip h3{{margin-top:6px}}
+.lart{{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:10px}}.lart img{{width:100%;height:100%;object-fit:cover;border-radius:10px;min-height:150px}}.lart img:first-child{{grid-row:span 2}}
+.rooms{{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);margin-top:48px}}.rooms figure{{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line)}}.rooms img{{width:100%;height:100%;object-fit:cover;display:block}}
+.rooms figcaption{{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(#0c080700,#0c0807ee);font-size:13px;color:#e2d8c9}}.rooms b{{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--cream);margin-bottom:2px}}
+.need{{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}}.need li{{border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:14px;color:#e2d8c9}}.cap{{font-size:12px;color:var(--dim);margin-top:22px}}
+.mood{{columns:5;column-gap:10px;margin-top:48px}}.mood img{{width:100%;display:block;border-radius:10px;margin-bottom:10px;break-inside:avoid}}
+.mo{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(12px,1.6vw,24px);margin-top:44px}}.mo figure{{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}}.mo img{{width:100%;display:block}}.mo figcaption{{padding:12px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}}
 .rv{{opacity:0;transform:translateY(34px)}}
-@media(max-width:1000px){{.clips{{grid-template-columns:repeat(2,1fr)}}.out{{grid-template-columns:1fr 1fr}}.facts{{grid-template-columns:1fr}}.look{{grid-template-columns:1fr}}}}
-@media(max-width:700px){{.split,.vibe{{grid-template-columns:1fr}}dl>div{{grid-template-columns:1fr;gap:2px}}.why li{{grid-template-columns:1fr;gap:8px}}.nav .mark{{height:44px}}.nav span{{display:none}}}}
+@media(max-width:1000px){{.mood{{columns:3}}.rooms{{grid-template-columns:1fr 1fr}}.lart{{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto}}.lart img:first-child{{grid-row:auto}}.lart img{{min-height:120px;aspect-ratio:3/4}}.clips{{grid-template-columns:repeat(2,1fr)}}.out{{grid-template-columns:1fr 1fr}}.facts{{grid-template-columns:1fr}}.look{{grid-template-columns:1fr}}}}
+@media(max-width:700px){{.mood{{columns:2}}.split,.vibe{{grid-template-columns:1fr}}dl>div{{grid-template-columns:1fr;gap:2px}}.why li{{grid-template-columns:1fr;gap:8px}}.nav .mark{{height:44px}}.nav span{{display:none}}}}
 @media(prefers-reduced-motion:reduce){{.rv{{opacity:1;transform:none}}.glow{{animation:none}}}}
 </style></head><body>
 <header class="nav">{bwm}<span>Съёмка · декабрь 2026</span></header>
@@ -119,6 +126,12 @@ footer{{padding:30px var(--pad);border-top:1px solid var(--line);font-size:12px;
 <section class="idea"><div class="wrap"><p class="kick">Идея</p><h2 class="rv">Рост на надломах</h2><p class="lead rv">Она хотела, чтобы её приняли. Образ хорошей девочки стал тесен, и она разрешает себе силу. Конфликт проекта: быть удобной или быть настоящей.</p><blockquote class="rv">Кто остаётся, когда перестаёшь быть удобной?</blockquote>
 <div class="facts rv"><div><b>3</b><span>образа: прощание, сила, дом с характером</span></div><div><b>5</b><span>роликов для первой главы</span></div><div><b>9:16</b><span>формат под Instagram, TikTok, VK Клипы и Shorts</span></div></div></div></section>
 
+<section class="place"><div class="wrap"><p class="kick">Локация</p><h2 class="rv">Одна студия. Все сцены.</h2><p class="lead rv">Снимаем в одной интерьерной студии в Москве: классические стены, деревянные двери, зеркала, диван, кровать и стол в одном пространстве. Каждая зона отвечает за свою сцену, свет мы меняем внутри студии. Так три образа и пять роликов получают единый мир и снимаются подряд за одну аренду.</p>
+<div class="rooms rv"><figure><img src="../img/c_black_5.jpg" alt=""><figcaption><b>Зона стола</b>Образ «Прощание», торт</figcaption></figure><figure><img src="../img/c_light_4.jpg" alt=""><figcaption><b>Проход с дверями</b>Образ «Сила», ролик 4</figcaption></figure><figure><img src="../img/c_light_5.jpg" alt=""><figcaption><b>Зона кровати</b>Образ «Дом», ролик 1</figcaption></figure><figure><img src="../img/c_light_0.jpg" alt=""><figcaption><b>Диван</b>Ролик 2, переход из дома на сцену</figcaption></figure><figure><img src="../img/c_light_3.jpg" alt=""><figcaption><b>Зеркало и туалетный столик</b>Ролик 3</figcaption></figure><figure><img src="../img/c_beauty_0.jpg" alt=""><figcaption><b>У окна</b>Ролик 5</figcaption></figure></div>
+<ul class="need rv"><li>Классический интерьер</li><li>Деревянные двери</li><li>Зеркала и туалетный столик</li><li>Стол, диван и кровать в одном пространстве</li><li>Окна с мягким светом</li><li>Свечи и свет по согласованию со студией</li></ul><p class="cap">Фото на странице: референсы настроения. Для съёмки выбираем студию в Москве с похожим интерьером.</p></div></section>
+
+<section class="motion"><div class="wrap"><p class="kick">Как это движется</p><h2 class="rv">Дом, стол и салют за спиной</h2><p class="lead rv">Референс из нашей прошлой работы. Один интерьер, один стол, а настроение меняется от тихого к громкому. Так мы строим переход «дом и сцена» внутри одной локации.</p><div class="mo rv"><figure><img src="media/n_fire.webp" alt="Она сидит за столом дома, за окном салют" loading="lazy"><figcaption>Референс движения 1</figcaption></figure></div></div></section>
+
 <section><div class="wrap"><p class="kick">Что снимаем</p><h2 class="rv">Пять сниппетов для первой главы</h2><p class="lead rv">Сниппет показывает самый яркий момент песни за считанные секунды. Каждый ролик держится на одном приёме и одном припеве.</p><div class="clips">{clips}</div></div></section>
 
 <section class="two"><div class="wrap"><p class="kick">Главный приём</p><h2 class="rv">Две Сандры</h2><p class="lead rv">Обе настоящие. Зритель видит, как одна переходит в другую. Этот переход повторяется в роликах, клипах и на обложках.</p>
@@ -127,7 +140,7 @@ footer{{padding:30px var(--pad);border-top:1px solid var(--line);font-size:12px;
 <section><div class="wrap"><p class="kick">Образы</p><h2 class="rv">Три образа на декабрь</h2><p class="lead rv">Каждый образ проверяет свою часть истории и получает свой материал.</p><div class="looks">{looks}</div></div></section>
 
 <section class="two"><div class="wrap"><p class="kick">Вайб</p><h2 class="rv">Старый шик с самоиронией</h2><p class="lead rv">Она выглядит роскошно, и ей разрешено всё. В красивом кадре одна деталь идёт не по правилам.</p>
-<div class="vibe rv"><div><small>Основа</small>Белый, пудровый, чёрный<div class="pal"><i style="background:#f4eee4"></i><i style="background:#e4d3c6"></i><i style="background:#0c0807"></i></div></div><div><small>Акценты, по одному на образ</small>Красный, бордовый, горчичный, оливковый<div class="pal"><i style="background:#a11f25"></i><i style="background:#541521"></i><i style="background:#c99a4b"></i><i style="background:#6b6b3a"></i></div></div><div><small>Фактуры</small>Мех, перья, кружево, кожа, бархат, прозрачные ткани, металл</div><div><small>Свет</small>Тёплые лампы и свечи в интерьере, прямая вспышка и плёнка ночью</div><div><small>Места</small>Старые интерьеры, деревянные двери, гостиничные коридоры, ретро машины, накрытый стол, вечерний берег</div><div><small>Предметы и знаки</small>Свеча, зеркало, торт, старый телефон, рамы. Солнце и красивая ведьма</div></div></div></section>
+<div class="mood rv"><img src="../img/c_fur_1.jpg" alt="" loading="lazy"><img src="../img/c_shine_0.jpg" alt="" loading="lazy"><img src="../img/c_white_1.jpg" alt="" loading="lazy"><img src="../img/c_black_3.jpg" alt="" loading="lazy"><img src="../img/c_light_2.jpg" alt="" loading="lazy"><img src="../img/c_shine_3.jpg" alt="" loading="lazy"><img src="../img/c_fur_5.jpg" alt="" loading="lazy"><img src="../img/c_white_5.jpg" alt="" loading="lazy"><img src="../img/c_fun_4.jpg" alt="" loading="lazy"><img src="../img/c_light_1.jpg" alt="" loading="lazy"></div><div class="vibe rv"><div><small>Основа</small>Белый, пудровый, чёрный<div class="pal"><i style="background:#f4eee4"></i><i style="background:#e4d3c6"></i><i style="background:#0c0807"></i></div></div><div><small>Акценты, по одному на образ</small>Красный, бордовый, горчичный, оливковый<div class="pal"><i style="background:#a11f25"></i><i style="background:#541521"></i><i style="background:#c99a4b"></i><i style="background:#6b6b3a"></i></div></div><div><small>Фактуры</small>Мех, перья, кружево, кожа, бархат, прозрачные ткани, металл</div><div><small>Свет</small>Тёплые лампы и свечи в интерьере, прямая вспышка и плёнка ночью</div><div><small>Места</small>Классический интерьер, деревянные двери, накрытый стол, зеркала, тёплые лампы</div><div><small>Предметы и знаки</small>Свеча, зеркало, торт, старый телефон, рамы. Солнце и красивая ведьма</div></div></div></section>
 
 <section class="why"><div class="wrap"><p class="kick">Почему сниппеты</p><h2 class="rv">Знакомство начинается с отрывка</h2><p class="lead rv">Короткий фрагмент уже работает как главный способ найти новую музыку. Мы снимаем под этот сценарий.</p>
 <ul class="rv"><li><span>TikTok опубликовал отчёт о музыке за 2026 год. Около 45% американских пользователей находят там новую музыку.</span><a href="https://socialmediatoday.com/news/tiktok-releases-2026-music-impact-report/875144" target="_blank" rel="noopener">Social Media Today</a></li><li><span>Среди американцев, следящих за музыкой, Instagram как источник новинок назвали 40%, TikTok 36%.</span><a href="https://dynamoi.com/learn/statistics/instagram-reels-music-discovery-statistics" target="_blank" rel="noopener">Dynamoi</a></li><li><span>Аналитики MIDiA отмечают, что знакомство начинается с фрагмента, и человек возвращается именно к этому моменту. Поэтому каждый ролик строим на одном припеве и одном образе.</span><a href="https://www.midiaresearch.com/blog/all-eyes-no-ears-new-midia-data-shows-why-virality-is-not-building-fandom" target="_blank" rel="noopener">MIDiA</a></li><li><span>В России сниппеты собраны и в VK Музыке: пользователь за несколько секунд решает, добавить ли трек целиком.</span><a href="https://vk.ru/@vkmusic-snippety-trekov-v-vk-muzyke" target="_blank" rel="noopener">VK Музыка</a></li></ul></div></section>
