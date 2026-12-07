@@ -128,7 +128,7 @@ footer{{padding:30px var(--pad);border-top:1px solid var(--line);font-size:12px;
 <main>
 <section class="hero"><div class="glow"></div><div class="in">{bwm}<p class="eyebrow">Съёмка сниппетов · декабрь 2026</p><h1>Короткие вертикальные сниппеты. Одна студия.</h1></div><div class="scroll">листай</div></section>
 
-<section class="idea"><div class="wrap"><p class="kick">Идея</p><h2 class="rv">Рост на надломах</h2><blockquote class="rv">Кто остаётся, когда перестаёшь быть удобной?</blockquote></div></section>
+<section class="idea"><div class="wrap"><p class="kick">Идея</p><h2 class="rv">Рост на надломах</h2></div></section>
 
 <section class="place"><div class="wrap"><p class="kick">Локация</p><h2 class="rv">Одна студия в Москве</h2><div class="one rv"><img src="../img/c_light_0.jpg" alt=""></div></div></section>
 
