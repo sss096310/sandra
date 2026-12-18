@@ -44,7 +44,7 @@ h2{font-size:clamp(28px,4vw,56px);max-width:20ch}.lead{max-width:56ch;margin-top
 .app li{counter-increment:s;background:var(--bg);padding:16px 20px 16px 58px;position:relative;font-size:15px}
 .app li::before{content:counter(s);position:absolute;left:20px;top:14px;font-family:var(--serif);color:var(--gold);font-size:20px}
 .app li b{color:var(--cream);font-weight:600}
-.btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);padding:14px 30px;border-radius:40px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}.shots figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}.shots img{width:100%;display:block}.shots figcaption{padding:8px 12px;font-size:12px;color:var(--dim)}.cap{font-size:12px;color:var(--dim);margin-top:14px}.sub{font-size:clamp(20px,2.2vw,28px);margin:44px 0 18px}.btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);padding:14px 30px;border-radius:40px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .light{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
 .light div{background:var(--bg);padding:22px 24px;color:#e2d8c9;font-size:15px}.light small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .vs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);margin-top:44px}
@@ -83,21 +83,30 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 </ul></div></section>
 
 <section><div class="wrap"><p class="kick">Приложение</p><h2 class="rv">Blackmagic Camera</h2>
-<p class="lead rv">Бесплатное приложение от Blackmagic Design. Ручные настройки как на кинокамере.</p>
+<p class="lead rv">Бесплатное приложение от Blackmagic Design. Все названия в нём на английском, поэтому ниже они в кавычках как на экране. Телефон держим вертикально.</p>
+<a class="btn" href="https://apps.apple.com/app/id6449580241" target="_blank" rel="noopener">Blackmagic Camera в App Store</a>
+<h3 class="sub rv">Один раз, перед первой съёмкой</h3>
 <div class="app rv"><ol>
-<li><b>Разрешение.</b> 4K, если хватает памяти, иначе 1080p.</li>
-<li><b>Частота кадров.</b> 24 для кино, 30 для живого вайба.</li>
-<li><b>Угол затвора.</b> 180°. На 24 это 1/48, на 30 это 1/60.</li>
-<li><b>ISO.</b> Как можно ниже. Если картинка тёмная, добавляем свет, а не ISO.</li>
-<li><b>Баланс белого.</b> Вручную. 3200K для тёплых ламп и гирлянды, 5600K для дневного света.</li>
+<li><b>Разрешение.</b> Внизу справа нажми «Settings», потом вкладка «Record», потом «Resolution». Выбери 4K или HD (это 1080p).</li>
+<li><b>Кодек.</b> «Settings», «Record», «Codec». Выбери «HEVC (H.265)».</li>
+<li><b>Цвет.</b> «Settings», «Record», «Color Space». Выбери «Rec.709».</li>
+<li><b>Угол затвора.</b> «Settings», слева вкладка «Camera». Там переключи затвор со скорости на «Angle». Вернись на главный экран, теперь затвор показан в градусах.</li>
 </ol><ol>
-<li><b>Фокус.</b> Вручную на глазах и не трогаем в дубле.</li>
-<li><b>Кодек.</b> HEVC (H.265), битрейт повыше.</li>
-<li><b>Цвет.</b> Rec.709, чтобы кадр выглядел как есть.</li>
-<li><b>Камера.</b> Основная, 1x. Фронтальная даёт хуже.</li>
-<li><b>Перед стартом.</b> Включить режим полёта и не беспокоить, чтобы ничего не прилетело в дубль.</li>
-</ol></div>
-<a class="btn" href="https://apps.apple.com/app/id6449580241" target="_blank" rel="noopener">Blackmagic Camera в App Store</a></div></section>
+<li><b>Куда сохранять.</b> «Settings», слева вкладка «Media», пункт «Save Clips To». Выбери вариант, где ролики попадают и в приложение, и в Фото. Иначе есть риск потерять дубли.</li>
+<li><b>Объектив.</b> Вверху слева нажми «Lens» и выбери основной, 1x.</li>
+<li><b>Проверка.</b> Выйди на главный экран. Сверху должны стоять: разрешение, кадры, затвор, ISO, баланс белого.</li>
+</ol></div><div class="shots rv"><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/setup/setup-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Меню «Settings» и вкладка «Record»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/resolution-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Разрешение в верхней панели</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/media/media-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Вкладка «Media»</figcaption></figure></div>
+<h3 class="sub rv">Перед каждой съёмкой</h3>
+<div class="app rv"><ol>
+<li><b>Кадры в секунду.</b> На главном экране вверху слева нажми «FPS». Внизу появится шкала, выбери 24 или 30. Нажми «FPS» ещё раз, шкала закроется.</li>
+<li><b>Затвор.</b> Нажми значение затвора в верхней панели, на шкале выставь 180°. Это ровно в два раза выше кадров: 1/48 для 24 и 1/60 для 30.</li>
+<li><b>ISO.</b> Нажми «ISO» в верхней панели и опусти шкалу вниз. Если кадр тёмный, добавь свет, а не ISO.</li>
+<li><b>Баланс белого.</b> Нажми «WB», выбери ручной режим и выставь на шкале 3200K для тёплых ламп и гирлянды или 5600K для дневного света.</li>
+</ol><ol>
+<li><b>Замок.</b> Нажми значок замка рядом с затвором и ISO, он станет синим. Теперь экспозиция не прыгает при смене света.</li>
+<li><b>Фокус.</b> Коснись лица на экране. Если нужно зафиксировать, держи палец, пока не появится замок фокуса.</li>
+<li><b>Старт.</b> Красная кнопка внизу. Для роликов 06 и 07 с сменой света замок экспозиции обязателен.</li>
+</ol></div><div class="shots rv"><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/hud-adjustments-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Верхняя панель целиком</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/frames-per-second-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«FPS»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/shutter-speed-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Затвор</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/iso-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«ISO»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/white-balance-tint-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«WB»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud-controls/adjustments/touch-to-focus-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Фокус касанием</figcaption></figure></div><p class="cap">Скриншоты: Blackmagic Design.</p></div></section>
 
 <section><div class="wrap"><p class="kick">Свет</p><h2 class="rv">Общие правила</h2>
 <div class="light rv">
