@@ -1,27 +1,29 @@
 fonts=open('../style.css').read().split('\n')[:6]
 fonts='\n'.join(l.replace('url(assets/','url(../assets/') for l in fonts if l.startswith('@font-face'))
 bwm=open('/tmp/plan/bwm.svg').read().replace('class="bwm"','class="mark"')
-V=[
-('Ночной город','Лицо близко, ночной город за окном, волосы в движении.','Без своего света. Огни города и один тёплый источник сбоку. Экспозицию держим по лицу.','',''),
-('Гирлянда и взгляд вбок','Крупный план, поёт с закрытыми глазами, гирлянда сверху, мягкий свет.','Гирлянда в кадре фоном. Тёплая лампа сбоку, чуть выше глаз. Камера на уровне лица.','',''),
-('Волосы в темноте','Тёмная комната, белая вещь, резкий поворот головы, волосы в кадр.','Один RGB свет сбоку и чуть сзади, тусклый. Лицо должно только угадываться.','2 RGB',''),
-('Клавиши и розовые слова','Сидит с клавишами и ноутбуком в пижаме, рядом друг в наушниках. Крупные розовые слова на экране.','Мягкий тёплый свет лампы. Слова добавляем в монтаже.','',''),
-('Худи и гирлянда','Капюшон, смех, танец, камера стоит и всё размывается от движения.','Тёплая гирлянда и мягкий боковой свет. Штатив неподвижно, двигается только она.','',''),
-('Кровать сверху','Камера сверху над кроватью, микрофон у рта, старый телевизор, синий свет.','Один RGB синий сбоку на стену и простыни. Лицо подсвечивает экран телевизора или ноутбука.','1 RGB',''),
-('Кровать, смена света','Та же кровать сверху. Свет резко меняется с нейтрального на насыщенный синий.','Нейтральная лампа и один RGB. Меняем свет прямо в дубле, по счёту на строчке песни.','1 RGB',''),
-('Окно и экран','Ночной вид из окна, на переднем плане экран с проектом песни.','Свет только от экрана и окна. Яркость экрана вниз, чтобы не пересвечивался.','',''),
-('Красная комната','Очки, руки в кадре, красные слова на экране. Камера почти у лица.','Красный RGB спереди сбоку на низкой яркости. Второй свет выключен, комната тёмная.','1 RGB',''),
-('Стена и синее окно','Один неподвижный кадр у стены, холодное синее окно позади.','Холодный свет сзади от окна или RGB, тёплая лампа спереди. Штатив, ничего не двигается.','2 RGB',''),
-('Плед крупно','Очень крупный план на цветном пледе, взгляд в камеру, белые слова.','Мягкий свет окна сбоку. Камера в тридцати сантиметрах от лица, фокус на глазах.','',''),
-('Ночной танец','Идёт и танцует с наушниками, волосы летят, вспышка в кадре.','Ручная камера, свет вспышки телефона или лампы. Снимаем кто то второй или телефон на шее.','',''),
-('Арт эдит, проектор','Чёрно белое зерно, синие вспышки, лицо и руки крупно в темноте.','Проектор бросает картинку на лицо и стену. Свет в комнате выключен, RGB синий добавляем на волосы. Картинку для проектора и монтаж готовим мы.','проектор',''),
-]
-def card(i,v):
-    n=f'{i+1:02d}'
-    t=f'<span class="t">{v[3]}</span>' if v[3] else ''
-    return f'''<article class="v rv"><div class="ph"><video src="media/l{n}.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="num">{n}</span>{t}</div><h3>{v[0]}</h3><p>{v[1]}</p><p class="li"><b>Свет</b>{v[2]}</p><a href="media/v{n}.mp4" target="_blank" rel="noopener">Открыть видео целиком</a></article>'''
-cards=''.join(card(i,v) for i,v in enumerate(V))
-html='''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сандра Радуан. Как снимать дома</title>
+W=[('Неделя 1','Знакомство',[
+(1,'Две Сандры','Диван, плед. Закрывает объектив ладонью, открывает: тёмный образ, мех, волосы распущены.','Нейтральная лампа и один RGB. На ладони меняем свет, как в референсе.','Штатив на уровне глаз. Ладонь закрывает объектив, склейка на чёрном.',7,''),
+(2,'Диктофон','Лежит на кровати, телефон над ней, наговаривает мотив. Склейка на готовый кусок песни.','Тёплая лампа сбоку и экран ноутбука.','Камера строго сверху на штативе с вылетом. На экране проект песни.',8,''),
+(3,'Зеркало','Собирает идеальную укладку и на припеве распускает кудри. Вентилятор сбоку.','Тёплая лампа у зеркала, остальной свет выключен.','Штатив, 30 fps. Вентилятор включаем на припеве.',1,''),
+(4,'Шик, но дома','Свечи, бархатная накидка и ложка йогурта из банки.','Свечи и гирлянда, баланс белого 3200K.','Штатив на уровне глаз, 24 fps.',2,''),
+]),('Неделя 2','Мир дома',[
+(5,'Торт без повода','Стол накрыт для одной, камера сверху. Она в короне и берёт ложку для маленького торта.','Одна тёплая лампа сбоку и чуть выше стола.','Сверху, стол целиком в кадре. Штатив с вылетом.',6,''),
+(6,'Свет гаснет','Пижама и гирлянда. Выключатель, и в том же кадре уже тёмный образ.','Гирлянда, затем красный RGB включается вместо лампы.','Штатив, фокус и экспозиция зафиксированы, чтобы тёмный кадр не прыгал.',9,'1 RGB'),
+(7,'Старый телефон','Сидит у окна с трубкой в руке и смотрит в камеру, звучит мотив.','Холодное окно сзади, тёплая лампа спереди.','Штатив, неподвижный кадр, 24 fps.',10,''),
+(8,'Проход','Идёт по коридору в наушниках, камера едет назад, свет гаснет за ней.','В коридоре гасим свет по ходу, снимает второй человек.','Руками, 30 fps, камера идёт назад перед ней.',12,''),
+]),('Неделя 3','Сила',[
+(9,'Выход','Открывает дверь и выходит в тёмном образе. Вентилятор бросает волосы в кадр.','Красный RGB из за двери, комната тёмная.','Штатив на уровне груди, вентилятор за кадром.',5,'1 RGB'),
+(10,'Ветер','Перед вентилятором волосы и розовая лента летят в кадр, закрывают лицо, склейка в другой образ.','Один RGB сбоку на волосы, лампа выключена.','Вентилятор в метре от лица, угол затвора 180°.',3,'1 RGB'),
+(11,'Один дубль','Крупный план, поёт строчку припева, взгляд в камеру, без монтажа.','Мягкое окно сбоку.','Телефон в тридцати сантиметрах от лица, фокус на глазах.',11,''),
+(12,'Две Сандры, финал','Четыре быстрых переключения между домашней и сценической на бит.','Проектор на лицо и стену, свет в комнате выключен, синий RGB на волосы.','Штатив, крупно. Картинку для проектора и монтаж готовим мы.',13,'проектор'),
+])]
+def card(c):
+    n,name,what,light,cam,r,tag=c
+    rn=f'{r:02d}'
+    t=f'<span class="t">{tag}</span>' if tag else ''
+    return f'''<article class="v rv"><div class="ph"><video src="media/l{rn}.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="num">{n:02d}</span>{t}</div><h3>{name}</h3><p>{what}</p><p class="li"><b>Свет</b>{light}</p><p class="li"><b>Камера</b>{cam}</p><a href="media/v{rn}.mp4" target="_blank" rel="noopener">Референс {rn}, открыть видео</a></article>'''
+cards=''.join(f'<div class="wk rv"><small>{w}</small><h3>{t}</h3></div><div class="vs">'+''.join(card(c) for c in cs)+'</div>' for w,t,cs in W)
+html='''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сандра Радуан. В раненом танце. Контент план</title>
 <style>
 '''+fonts+'''
 :root{--bg:#0c0807;--cream:#ece4d6;--gold:#c99a4b;--dim:#9b8c80;--line:#2c211d;--pad:clamp(18px,4vw,64px);--serif:'Prata',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
@@ -45,8 +47,8 @@ h2{font-size:clamp(28px,4vw,56px);max-width:20ch}.lead{max-width:56ch;margin-top
 .btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);padding:14px 30px;border-radius:40px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .light{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
 .light div{background:var(--bg);padding:22px 24px;color:#e2d8c9;font-size:15px}.light small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px);margin-top:44px}
-.v .ph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#120d0b}.v video{width:100%;height:100%;object-fit:cover;display:block}
+.vs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);margin-top:44px}
+.wk{margin:54px 0 -10px}.wk small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}.wk h3{font-size:clamp(24px,3vw,38px);margin-top:6px}.v .ph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#120d0b}.v video{width:100%;height:100%;object-fit:cover;display:block}
 .num{position:absolute;top:10px;left:12px;font-family:var(--serif);font-size:22px;text-shadow:0 1px 8px #000}
 .t{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#0c0807;padding:5px 11px;border-radius:20px;font-weight:600}
 .v h3{font-size:22px;margin:16px 0 6px}.v p{color:#cfc3b3;font-size:14px;line-height:1.5}
@@ -58,16 +60,26 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 @media(max-width:640px){.vs{grid-template-columns:1fr}.nav span{display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style></head><body>
-<header class="nav">'''+bwm+'''<span>Дома · декабрь 2026</span></header>
+<header class="nav">'''+bwm+'''<span>В раненом танце · контент план</span></header>
 <main>
-<section class="hero"><div><h1>Как снимать дома</h1><p>Тринадцать референсов. К каждому свет и ссылка на видео.</p></div></section>
+<section class="hero"><div><p class="kick">Контент план · три недели · дома</p><h1>В раненом танце</h1><p>Двенадцать роликов на песню. К каждому свет, камера и референс.</p></div></section>
+
+<section><div class="wrap"><p class="kick">Идея</p><h2 class="rv">Две Сандры</h2><p class="lead rv">Домашняя Сандра в пледе и сценическая в тёмном образе. Рост на надломах виден в самом переходе между ними, поэтому каждый ролик строится на одном переключении: ладонь, выключатель, ветер, свет.</p>
+<ul class="need rv">
+<li><b>Первые две секунды</b><span>Лицо или смена света сразу, без разгона.</span></li>
+<li><b>Одна механика</b><span>Один приём на ролик, чтобы читалось без звука.</span></li>
+<li><b>Строчка как титр</b><span>Крупные слова на экране рифмуются с образом, референсы 04, 06 и 09.</span></li>
+<li><b>Свет как состояние</b><span>Дом тёплый, сцена цветная и тёмная.</span></li>
+</ul></div></section>
+
+<section><div class="wrap"><p class="kick">План</p><h2 class="rv">Три недели</h2>'''+cards+'''</div></section>
 
 <section><div class="wrap"><p class="kick">Что нужно</p><h2 class="rv">Список</h2>
 <ul class="need">
 <li class="rv"><b>Два RGB света</b><span>Ссылка на модель будет здесь</span></li>
 <li class="rv"><b>Штатив</b><span>Телефон на уровне глаз. Для видео 06 и 07 нужен вылет над кроватью</span></li>
 <li class="rv"><b>Проектор</b><span>Один, для видео 13. Есть у нас</span></li>
-<li class="rv"><b>Камера</b><span>Ссылка будет здесь</span></li>
+<li class="rv"><b>Камера</b><span>iPhone, основная камера 1x</span></li>
 </ul></div></section>
 
 <section><div class="wrap"><p class="kick">Приложение</p><h2 class="rv">Blackmagic Camera</h2>
@@ -95,8 +107,7 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 <div><small>Окно</small>Сбоку, не спереди и не сзади, если нет задумки.</div>
 </div></div></section>
 
-<section><div class="wrap"><p class="kick">Референсы</p><h2 class="rv">Тринадцать видео</h2>
-<div class="vs">'''+cards+'''</div></div></section>
+<section><div class="wrap">XX
 </main>
 <footer>Сандра Радуан · съёмка дома · рабочая страница</footer>
 <script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script>
