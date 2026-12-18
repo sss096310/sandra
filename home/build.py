@@ -2,26 +2,33 @@ fonts=open('../style.css').read().split('\n')[:6]
 fonts='\n'.join(l.replace('url(assets/','url(../assets/') for l in fonts if l.startswith('@font-face'))
 bwm=open('/tmp/plan/bwm.svg').read().replace('class="bwm"','class="mark"')
 R=[
-('Ночная машина','Сценическая Сандра: ночь, чёрная кожа или мех, дымный взгляд. Близко и дерзко.','Уличные огни и тёплый свет сбоку, своего света нет.','Ручная, лицо крупно, кадр горизонтальный.',''),
-('Гирлянда и закрытые глаза','Домашняя Сандра: плед, пижама, тёплая гирлянда. Поёт тихо, мягко и спокойно.','Тёплый мягкий свет, гирлянда в кадре.','Неподвижная, крупный план на уровне лица.',''),
-('Машина ночью, волосы летят','Своя сила в движении: кудри летят, образ хорошей девочки ломается на глазах.','Почти без света, видны только огни города и светлая одежда.','Неподвижная, кадр узкий.',''),
-('Клавиши в машине','Домашняя Сандра в пижаме собирает песню. Уют и работа в одном кадре.','Мягкий тёплый свет в салоне.','Неподвижная, кадр горизонтальный.',''),
-('Худи, смех и танец','Самоирония и хаос: смеётся над собой, двигается, не держит позу.','Тёплая гирлянда и мягкий боковой свет.','Неподвижная, двигается только она, в движении картинка размывается.',''),
-('Кровать сверху, микрофон','Дом с характером: плед, пижама, носочки. Синий свет делает его кино.','Холодный синий свет на простынях и лице.','Строго сверху, вид сверху вниз.','RGB синий'),
-('Кровать сверху, свет меняется','Домашняя и сценическая Сандра в одном кадре. Свет переключает её на глазах.','Нейтральный свет и синий, смена прямо в кадре.','Строго сверху.','RGB синий'),
-('Окно и экран','Она пишет песни про себя. Здесь видно, как рождается песня, и вайб рабочей ночи.','Свет только от окна и экрана.','Неподвижная, экран в нижней части кадра.',''),
-('Красная комната','Глубокий красный акцент, дерзкий взгляд, жесты в камеру. Сила без разрешения.','Красный свет, остальное тёмное.','Камера близко к лицу, кадр с чёрными полосами сверху и снизу.','RGB красный'),
-('Двое у стены','Сценическая Сандра в чёрной коже. Идёт спокойно, говорит мало, знает, что впереди.','Холодный синий свет окна сзади, тёплый свет в комнате.','Неподвижная, один кадр, снизу вверх.',''),
-('Плед крупно','Плед в клетку и взгляд в камеру. Самая близкая и домашняя Сандра.','Мягкий свет сбоку.','Камера почти вплотную к лицу, кадр горизонтальный.',''),
-('Танец на улице ночью','Ночь, кудри, наушники. Сила и свобода, которым не нужно одобрение.','Уличный фонарь и вспышка.','Ручная, идёт рядом, кадр вертикальный.',''),
-('Чёрно белое зерно','Надлом: лицо и волосы крупно, резкие вспышки. Драма в меру, как у Rosalía.','Тёмная комната, картинка с проектора на лице.','Крупный план лица и рук в темноте.','проектор'),
+('Ночная машина, волосы летят',[1,3],'Сценическая Сандра. Ночь, чёрная кожа или мех, дымный взгляд. Близко и дерзко.',
+ ['Главное, чтобы разлетались волосы и держался вайб.','Отдельные моменты снимаем в слоумо.','Для съёмки ускоряем трек и снимаем под ускоренный, чтобы потом замедлить картинку.','Свет лёгкий и небольшой, он слегка освещает лицо. Без вспышки в лицо и без сильного искусственного света, чтобы получился вайб, а не глянец.'],''),
+('Дома под фортепиано',[2],'Она поёт дома, очень красиво, под аккомпанемент фортепиано или чего то подобного.',[],''),
+('Едут в машине, клавиши и акапелла',[4],'Одна и та же Сандра, без отдельных образов.',['Едут в фургоне. Можно вызвать Майбах В класса и покататься по Москве.','В кадре играет на клавишах и поёт трек акапеллой.'],''),
+('Кровать сверху',[6,7],'',['Камера сверху. На кровати лежат атрибуты.','Одну часть кадров снимаем при обычном белом свете, другую в красном и в синем.'],'RGB красный и синий'),
+('Дорожка, вид из машины',[8],'Вид от первого лица: будто она едет в машине и снимает этот рилс. Видно, как рождается трек рабочей ночью.',['Субтитры не ставим.','Запускаем полностью готовый трек и показываем, как идёт дорожка.'],''),
+('Вайб на камеру',[9],'Повайбить на камеру в таком формате.',['Снимаем на широкоугольный объектив, 13 мм в Blackmagic.','Нужно около пяти кадров, просто как она вайбует.','Потом нарезаем и ставим субтитры сверху.'],'RGB красный'),
+('У зеркала',[10],'Камера у зеркала, она будто куда то собирается и поёт свой трек.',['Можно чуть спеть Борщевского.','Вайб не школьницы, а чуть более glamorous, но с приколом.'],''),
+('Плед',[11],'Статичный кадр на красивом фоне, около кровати.',['Плед спущен с кровати.','Плед не в клетку, красивый и приятный.','Кадр горизонтальный, как в референсе.'],''),
+('Танец на улице ночью',[12],'Ночь, кудри, наушники. Сила и свобода, которым не нужно одобрение. Чил.',[],''),
+('Крупные кадры',[13],'Красивые близкие крупные кадры, как она вайбует у стены.',['Можно в обычном белом свете, это не принципиально.','Материал присылаете нам, монтаж на нашей стороне.'],''),
 ]
+DIM={1:(960,540),2:(720,1280),3:(720,1280),4:(1276,718),6:(956,718),7:(980,718),8:(720,1280),9:(720,1280),10:(720,1280),11:(1276,718),12:(720,1280),13:(720,1280)}
 def card(i,c):
-    name,what,light,cam,tag=c
-    rn=f'{i+1:02d}'
+    name,refs,what,steps,tag=c
+    n=f'{i+1:02d}'
+    vids=''
+    for r in refs:
+        rn=f'{r:02d}';w,h=DIM[r]
+        vw='48%' if len(refs)>1 else ('100%' if w>h else '55%')
+        vids+=f'<figure style="width:{vw}"><video src="media/l{rn}.mp4" width="{w}" height="{h}" autoplay muted loop playsinline preload="metadata"></video><a href="media/v{rn}.mp4" target="_blank" rel="noopener">Открыть видео</a></figure>'
     t=f'<span class="t">{tag}</span>' if tag else ''
-    return f'''<article class="v rv"><div class="ph"><video src="media/l{rn}.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="num">{rn}</span>{t}</div><h3>{name}</h3><p>{what}</p><p class="li"><b>Свет</b>{light}</p><p class="li"><b>Камера</b>{cam}</p><a href="media/v{rn}.mp4" target="_blank" rel="noopener">Открыть видео</a></article>'''
-cards='<div class="vs">'+''.join(card(i,c) for i,c in enumerate(R))+'</div>'
+    ul=''.join(f'<li>{x}</li>' for x in steps)
+    ul=f'<ul class="st">{ul}</ul>' if ul else ''
+    wh=f'<p class="wh">{what}</p>' if what else ''
+    return f'''<article class="row rv"><div class="m">{vids}</div><div class="tx"><span class="num">{n}</span>{t}<h3>{name}</h3>{wh}{ul}</div></article>'''
+cards='<div class="rows">'+''.join(card(i,c) for i,c in enumerate(R))+'</div>'
 html='''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сандра Радуан. В раненом танце. Контент план</title>
 <style>
 '''+fonts+'''
@@ -43,7 +50,7 @@ h2{font-size:clamp(28px,4vw,56px);max-width:20ch}.lead{max-width:56ch;margin-top
 .app li{counter-increment:s;background:var(--bg);padding:16px 20px 16px 58px;position:relative;font-size:15px}
 .app li::before{content:counter(s);position:absolute;left:20px;top:14px;font-family:var(--serif);color:var(--gold);font-size:20px}
 .app li b{color:var(--cream);font-weight:600}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}.shots figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}.shots img{width:100%;display:block}.shots figcaption{padding:8px 12px;font-size:12px;color:var(--dim)}.cap{font-size:12px;color:var(--dim);margin-top:14px}.sub{font-size:clamp(20px,2.2vw,28px);margin:44px 0 18px}.btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);padding:14px 30px;border-radius:40px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}.shots figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}.shots img{width:100%;display:block}.shots figcaption{padding:8px 12px;font-size:12px;color:var(--dim)}.cap{font-size:12px;color:var(--dim);margin-top:14px}.rows{display:grid;gap:clamp(30px,4vw,60px);margin-top:44px}.row{display:grid;grid-template-columns:minmax(260px,520px) 1fr;gap:clamp(20px,3vw,48px);align-items:start;padding-top:clamp(26px,3vw,44px);border-top:1px solid var(--line)}.m{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.m figure{margin:0}.m video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#000}.m a{display:inline-block;margin-top:8px;font-size:13px;color:var(--gold)}.tx{position:relative}.tx .num{position:static;text-shadow:none;display:inline-block;font-family:var(--serif);color:var(--gold);font-size:22px}.tx .t{position:static;display:inline-block;margin-left:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#0c0807;padding:5px 11px;border-radius:20px;font-weight:600}.tx h3{font-size:clamp(24px,3vw,40px);margin:10px 0 14px}.wh{color:#e2d8c9;max-width:56ch}.st{list-style:none;margin-top:16px;display:grid;gap:10px;max-width:56ch}.st li{padding:10px 14px;border-left:2px solid var(--gold);background:#ffffff08;color:#cfc3b3}@media(max-width:800px){.row{grid-template-columns:1fr}}.sub{font-size:clamp(20px,2.2vw,28px);margin:44px 0 18px}.btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);padding:14px 30px;border-radius:40px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .light{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
 .light div{background:var(--bg);padding:22px 24px;color:#e2d8c9;font-size:15px}.light small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .vs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);margin-top:44px}
@@ -61,18 +68,17 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 </style></head><body>
 <header class="nav">'''+bwm+'''<span>В раненом танце · контент план</span></header>
 <main>
-<section class="hero"><div><p class="kick">Контент план · дома</p><h1>В раненом танце</h1><p>Тринадцать референсов. В каждом как выглядит Сандра, какой свет и как стоит камера.</p></div></section>
+<section class="hero"><div><p class="kick">Контент план · дома</p><h1>В раненом танце</h1><p>Десять роликов. В каждом что снимаем и как.</p></div></section>
 
-<section><div class="wrap"><p class="kick">Идея</p><h2 class="rv">Рост на надломах</h2><p class="lead rv">Хорошая девочка в пледе заканчивается, и появляется сила. Двенадцать коротких роликов, в каждом одно понятное действие в кадре.</p>
-</div></section>
 
-<section><div class="wrap"><p class="kick">План</p><h2 class="rv">Референсы</h2>'''+cards+'''</div></section>
+
+<section><div class="wrap"><p class="kick">План</p><h2 class="rv">Что снимаем</h2>'''+cards+'''</div></section>
 
 <section><div class="wrap"><p class="kick">Что нужно</p><h2 class="rv">Список</h2>
 <ul class="need">
 <li class="rv"><b>Два RGB света</b><span>Ссылка на модель будет здесь</span></li>
-<li class="rv"><b>Штатив</b><span>Телефон на уровне глаз. Для видео 06 и 07 нужен вылет над кроватью</span></li>
-<li class="rv"><b>Проектор</b><span>Один, для видео 13. Есть у нас</span></li>
+<li class="rv"><b>Штатив</b><span>Для кровати сверху нужен вылет над кроватью</span></li>
+<li class="rv"><b>Проектор</b><span>Нужен для одного видео</span></li>
 <li class="rv"><b>Камера</b><span>iPhone, основная камера 1x</span></li>
 </ul></div></section>
 
@@ -87,7 +93,7 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 <li><b>Угол затвора.</b> «Settings», слева вкладка «Camera». Там переключи затвор со скорости на «Angle». Вернись на главный экран, теперь затвор показан в градусах.</li>
 </ol><ol>
 <li><b>Куда сохранять.</b> «Settings», слева вкладка «Media», пункт «Save Clips To». Выбери вариант, где ролики попадают и в приложение, и в Фото. Иначе есть риск потерять дубли.</li>
-<li><b>Объектив.</b> Вверху слева нажми «Lens» и выбери основной, 1x.</li>
+<li><b>Объектив.</b> Вверху слева нажми «Lens». Обычно основной, 1x. Для ролика «Вайб на камеру» выбери широкоугольный, 13 мм.</li>
 <li><b>Проверка.</b> Выйди на главный экран. Сверху должны стоять: разрешение, кадры, затвор, ISO, баланс белого.</li>
 </ol></div><div class="shots rv"><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/setup/setup-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Меню «Settings» и вкладка «Record»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/resolution-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Разрешение в верхней панели</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/media/media-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Вкладка «Media»</figcaption></figure></div>
 <h3 class="sub rv">Перед каждой съёмкой</h3>
@@ -99,16 +105,10 @@ footer{padding:28px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 </ol><ol>
 <li><b>Замок.</b> Нажми значок замка рядом с затвором и ISO, он станет синим. Теперь экспозиция не прыгает при смене света.</li>
 <li><b>Фокус.</b> Коснись лица на экране. Если нужно зафиксировать, держи палец, пока не появится замок фокуса.</li>
-<li><b>Старт.</b> Красная кнопка внизу. Для роликов 06 и 07 с сменой света замок экспозиции обязателен.</li>
+<li><b>Старт.</b> Красная кнопка внизу. Для кровати со сменой света замок экспозиции обязателен.</li>
 </ol></div><div class="shots rv"><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/hud-adjustments-en-md.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Верхняя панель целиком</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/frames-per-second-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«FPS»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/shutter-speed-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Затвор</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/iso-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«ISO»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud/adjustments/white-balance-tint-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>«WB»</figcaption></figure><figure><img src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/hud-controls/adjustments/touch-to-focus-en.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Фокус касанием</figcaption></figure></div><p class="cap">Скриншоты: Blackmagic Design.</p></div></section>
 
-<section><div class="wrap"><p class="kick">Свет</p><h2 class="rv">Общие правила</h2>
-<div class="light rv">
-<div><small>Верхний свет</small>Выключаем. Он даёт тени под глазами.</div>
-<div><small>Один источник главный</small>Второй только для цвета на стене или волосах.</div>
-<div><small>RGB тише</small>Яркость на 20 до 40 процентов. Цвет должен быть заметен, лицо не должно гореть.</div>
-<div><small>Окно</small>Сбоку, не спереди и не сзади, если нет задумки.</div>
-</div></div></section>
+
 
 <section><div class="wrap">XX
 </main>
